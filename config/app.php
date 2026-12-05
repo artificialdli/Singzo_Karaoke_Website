@@ -3,7 +3,8 @@
 date_default_timezone_set('Asia/Jakarta');
 
 if (!defined('APP_BASE_URL')) {
-    define('APP_BASE_URL', '/' . basename(dirname(__DIR__)));
+    $envBase = getenv('APP_BASE_URL');
+    define('APP_BASE_URL', $envBase !== false ? $envBase : '/' . basename(dirname(__DIR__)));
 }
 
 const JAM_BUKA = '10:00';
