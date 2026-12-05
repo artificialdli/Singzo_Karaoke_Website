@@ -1,13 +1,14 @@
 <?php
 
-$dbHost = 'localhost';
-$dbName = 'singzo_karaoke_db';
-$dbUser = 'root';
-$dbPass = '';
+$dbHost = getenv('MYSQLHOST') ?: 'localhost';
+$dbPort = getenv('MYSQLPORT') ?: '3306';
+$dbName = getenv('MYSQLDATABASE') ?: 'singzo_karaoke_db';
+$dbUser = getenv('MYSQLUSER') ?: 'root';
+$dbPass = getenv('MYSQLPASSWORD') !== false ? getenv('MYSQLPASSWORD') : '';
 
 try {
     $pdo = new PDO(
-        'mysql:host=' . $dbHost . ';dbname=' . $dbName . ';charset=utf8mb4',
+        'mysql:host=' . $dbHost . ';port=' . $dbPort . ';dbname=' . $dbName . ';charset=utf8mb4',
         $dbUser,
         $dbPass,
         array(
