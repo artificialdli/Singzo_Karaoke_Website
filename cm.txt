@@ -1,1 +1,0 @@
-Fix path my.ini Laragon untuk MySQL  
