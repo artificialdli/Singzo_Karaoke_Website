@@ -1,1 +1,0 @@
-Update start.bat - nyalakan MySQL XAMPP sebelum PHP server port 6000  
